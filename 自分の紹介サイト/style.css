@@ -1,0 +1,65 @@
+/* 基本スタイル */
+body{
+  margin:0;
+  font-family:'Noto Serif JP', serif;
+  background:#0b0c1a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ローディング */
+#loading{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: radial-gradient(circle, #111 0%, #0b0c1a 100%);
+  display:flex; justify-content:center; align-items:center; flex-direction:column;
+  opacity:1; visibility:visible;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
+  z-index:9999;
+}
+#loading.hide{ opacity:0; visibility:hidden; }
+#loading h1{ font-size:3rem; color:#ffd700; animation:glow 1.5s infinite alternate;}
+@keyframes glow{0%{text-shadow:0 0 5px #fff;} 100%{text-shadow:0 0 30px #ffd700,0 0 50px #ffa500;}}
+
+/* 星・流れ星・月 */
+.star{position:absolute;background:white;border-radius:50%;opacity:0.8;}
+.shooting-star{position:absolute;width:2px;height:80px;background:linear-gradient(90deg,white,transparent);transform:rotate(45deg);opacity:0.9;}
+.moon{position:absolute;width:80px;height:80px;border-radius:50%;background:#ffeebb;top:50px;right:50px;animation:moonMove 60s linear infinite;}
+@keyframes moonMove{0%{transform:translateY(0) translateX(0);}50%{transform:translateY(20px) translateX(-20px);}100%{transform:translateY(0) translateX(0);}}
+
+/* メインコンテンツ */
+#main-content{
+  max-width:900px;
+  margin:4rem auto;
+  padding:2rem;
+  background: rgba(0,0,0,0.4);
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,255,255,0.1);
+  display:none;
+}
+h2{text-align:center;font-size:2rem;margin-bottom:1rem;color:#ffa0a0;}
+p{line-height:1.8;margin-bottom:1rem;}
+.card{
+  background:rgba(255,255,255,0.1);
+  padding:1rem;
+  margin:1rem 0;
+  border-radius:12px;
+  box-shadow:0 0 15px rgba(255,255,255,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 25px rgba(255,180,150,0.5);}
+.card.yellow{background:rgba(255,255,100,0.1);}
+.card.blue{background:rgba(100,150,255,0.1);}
+.card.red{background:rgba(255,100,100,0.1);}
+
+/* フッター */
+footer{
+  background: rgba(0,0,0,0.3);
+  padding:1.5rem;
+  text-align:center;
+  margin-top:3rem;
+  font-size:0.9rem;
+  color:#fff;
+}
+footer a{color:#ffd700;text-decoration:none;margin:0 5px;}

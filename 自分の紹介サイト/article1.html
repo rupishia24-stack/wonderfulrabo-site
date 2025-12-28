@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記事ページ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading">
+  <h1>記事読み込み中</h1>
+</div>
+
+<div id="stars"></div>
+<div class="moon"></div>
+
+<div id="main-content">
+  <div id="article-content"></div>
+</div>
+
+<footer>
+  &copy; 2025 幻想的サイト - All Rights Reserved
+  <br>
+  <a href="index.html">トップへ</a>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+fetch('articles.json')
+  .then(res=>res.json())
+  .then(articles=>{
+    const article = articles.find(a=>a.id===id);
+    if(article){
+      const container = document.getElementById('article-content');
+      const card = document.createElement('div');
+      card.className='card';
+      if(article.theme) card.classList.add(article.theme);
+      card.innerHTML=`<h2>${article.title}</h2><p>${article.content}</p>`;
+      container.appendChild(card);
+    } else {
+      document.getElementById('article-content').innerHTML="<p>記事が見つかりません</p>";
+    }
+  });
+</script>
+
+</body>
+</html>

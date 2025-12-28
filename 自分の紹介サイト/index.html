@@ -1,0 +1,129 @@
+<!-- ファイル: index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幻想的副業サイト</title>
+<style>
+body { margin:0; font-family:'Noto Serif JP', serif; background:#0b0c1a; color:#fff; overflow-x:hidden; }
+
+/* ローディング */
+#loading { position:fixed; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: radial-gradient(circle, #111 0%, #0b0c1a 100%); z-index:9999; transition: opacity 1.5s ease, visibility 1.5s ease; opacity:1; visibility:visible; }
+#loading.hide { opacity:0; visibility:hidden; }
+#loading h1 { font-size:3rem; color:#ffd700; animation: glow 1.5s infinite alternate; }
+@keyframes glow { 0%{ text-shadow:0 0 5px #fff;} 100%{ text-shadow:0 0 30px #ffd700,0 0 50px #ffa500;} }
+
+/* 星 */
+.star { position:absolute; border-radius:50%; background:white; opacity:0.8; }
+.shooting-star { position:absolute; width:2px; height:80px; background: linear-gradient(90deg, white, transparent); transform:rotate(45deg); opacity:0.9; }
+
+/* 月 */
+.moon { position:absolute; width:80px; height:80px; border-radius:50%; background:#ffeebb; top:50px; right:50px; animation: moonMove 60s linear infinite; }
+@keyframes moonMove { 0%{ transform:translateY(0) translateX(0); } 50%{ transform:translateY(20px) translateX(-20px); } 100%{ transform:translateY(0) translateX(0); } }
+
+/* 灯籠 */
+.lantern { position:absolute; width:20px; height:40px; background: linear-gradient(to top, #ff8000, #ffff80); border-radius:10px 10px 5px 5px; animation: floatLantern 5s ease-in-out infinite; }
+@keyframes floatLantern { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+/* メインコンテンツ */
+#main-content { max-width:900px; margin:4rem auto; padding:2rem; background: rgba(0,0,0,0.4); border-radius:20px; box-shadow:0 0 30px rgba(255,255,255,0.1); display:none; transition: opacity 1.5s ease; opacity:0; }
+#main-content.show { opacity:1; }
+
+h2 { text-align:center; font-size:2rem; margin-bottom:1rem; color:#ffa0a0; }
+p { line-height:1.8; margin-bottom:1rem; }
+
+.card { background: rgba(255,255,255,0.1); padding:1rem; margin:1rem 0; border-radius:12px; box-shadow:0 0 15px rgba(255,255,255,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 0 25px rgba(255,180,150,0.5); }
+
+.ad-card { background: rgba(255,200,0,0.1); text-align:center; }
+
+/* フッター */
+footer { background: rgba(0,0,0,0.3); padding:1.5rem; text-align:center; margin-top:3rem; font-size:0.9rem; color:#fff; }
+footer a { color:#ffd700; text-decoration:none; margin:0 5px; }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <h1>幻想的副業サイト</h1>
+  <p>読み込み中...</p>
+</div>
+
+<div id="stars"></div>
+<div class="moon"></div>
+<div id="lanterns"></div>
+
+<div id="main-content">
+  <h2>最新記事</h2>
+  <div id="articles"></div>
+
+  <!-- 広告カード -->
+  <div class="card ad-card">
+    <h3>広告スペース</h3>
+    <p>ここに広告を置いて副業化可能</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 幻想的副業サイト
+  <br>
+  <a href="#">Twitter</a> | <a href="#">Instagram</a> | <a href="#">お問い合わせ</a>
+</footer>
+
+<script>
+// ローディング & フェードイン
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('loading').classList.add('hide');
+    const main=document.getElementById('main-content');
+    main.style.display='block';
+    setTimeout(()=>main.classList.add('show'),100);
+  },2500);
+});
+
+// 星
+const starCount=120;
+const starsContainer=document.getElementById('stars');
+for(let i=0;i<starCount;i++){
+  const star=document.createElement('div'); star.className='star';
+  const size=Math.random()*2+1;
+  star.style.width=size+'px'; star.style.height=size+'px';
+  star.style.top=Math.random()*window.innerHeight+'px';
+  star.style.left=Math.random()*window.innerWidth+'px';
+  starsContainer.appendChild(star);
+}
+
+// 流れ星
+setInterval(()=>{
+  const shooting=document.createElement('div'); shooting.className='shooting-star';
+  shooting.style.top=Math.random()*window.innerHeight*0.5+'px';
+  shooting.style.left=Math.random()*window.innerWidth+'px';
+  document.body.appendChild(shooting); setTimeout(()=>shooting.remove(),1000);
+},3000);
+
+// 灯籠
+const lanternCount=10; const lanternsContainer=document.getElementById('lanterns');
+for(let i=0;i<lanternCount;i++){
+  const l=document.createElement('div'); l.className='lantern';
+  l.style.left=Math.random()*window.innerWidth+'px';
+  l.style.top=(window.innerHeight*0.5+Math.random()*window.innerHeight*0.5)+'px';
+  lanternsContainer.appendChild(l);
+}
+
+// 記事自動生成
+const articlesData=[
+  {title:"記事タイトル例 1", date:"2025-12-28", content:"毎日更新できる仕組みの例です。テーマを自由に変えられます。", link:"article1.html"},
+  {title:"記事タイトル例 2", date:"2025-12-27", content:"別の記事例。カードごとにテーマや色を変更可能です。", link:"article2.html"},
+  {title:"記事タイトル例 3", date:"2025-12-26", content:"さらに記事を追加して副業化の練習に最適です。", link:"article3.html"}
+];
+const articlesContainer=document.getElementById('articles');
+articlesData.sort((a,b)=>new Date(b.date)-new Date(a.date));
+articlesData.forEach(article=>{
+  const div=document.createElement('div'); div.className='card';
+  div.innerHTML=`<h3><a href="${article.link}" style="color:#ffd700;">${article.title}</a></h3><p>${article.content}</p>`;
+  articlesContainer.appendChild(div);
+});
+</script>
+</body>
+</html>
